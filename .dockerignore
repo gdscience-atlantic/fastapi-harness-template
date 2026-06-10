@@ -1,0 +1,30 @@
+# Entornos y cachés
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secretos y entorno local
+.env
+.env.*
+!.env.example
+
+# Control de versiones y harness IA
+.git/
+.gitignore
+.claude/
+.specify/
+specs/
+
+# Tests y docs (no van a la imagen de producción)
+tests/
+README.md
+CLAUDE.md
+scripts/
+
+# Docker
+Dockerfile
+compose.yaml
+.dockerignore

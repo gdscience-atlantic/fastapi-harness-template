@@ -1,0 +1,48 @@
+[project]
+name = "agent-python-template"
+version = "0.1.0"
+description = "Plantilla Spec-Driven Development para APIs con FastAPI, gestionada con uv y ruff."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.5",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "httpx>=0.27",
+    "mypy>=1.13",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+# E/W: pycodestyle, F: pyflakes, I: isort, N: pep8-naming, UP: pyupgrade,
+# B: bugbear, ASYNC: flake8-async, S: bandit (seguridad), SIM: simplify, RUF: ruff-specific
+select = ["E", "W", "F", "I", "N", "UP", "B", "ASYNC", "S", "SIM", "RUF"]
+ignore = ["B008"]  # FastAPI usa Depends() en defaults: patrón intencional
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]  # asserts permitidos en tests
+
+[tool.ruff.format]
+quote-style = "double"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-ra -q"
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+plugins = ["pydantic.mypy"]

@@ -40,7 +40,7 @@ compose.yaml              # Orquestación local: API + servicios de apoyo
 .claude/
 ├── agents/               # Sub-agents (uno por responsabilidad)
 ├── commands/             # Slash commands del flujo SDD
-└── skills/               # fastapi-expert, architecture-patterns, api-design-principles
+└── skills/               # fastapi-expert, database-patterns, architecture-patterns, api-design-principles
 .specify/templates/       # Plantillas de spec / plan / tasks
 specs/                    # Features generadas: specs/NNN-slug/
 ```
