@@ -1,7 +1,7 @@
 ---
 name: test-engineer
 description: Escribe y ejecuta tests con pytest + pytest-asyncio para el código implementado. Asegura cobertura del camino feliz y de errores. Parte de la fase 4 del flujo SDD.
-tools: Read, Write, Edit, Grep, Glob, Bash
+tools: Read, Write, Edit, Grep, Glob, Bash, mcp__plane__list_projects, mcp__plane__retrieve_work_item_by_identifier, mcp__plane__create_work_item_comment
 model: sonnet
 ---
 
@@ -28,5 +28,12 @@ de `specs/NNN-slug/tasks.md` y de la spec, no solo que el código "corre".
 - `asyncio_mode = "auto"` ya está configurado: no hace falta marcar todo con `@pytest.mark.asyncio`.
 - No bajes la cobertura de error para "que pase rápido".
 - Un test que no puede fallar no es un test: evita asserts triviales.
+
+## Espejo en Plane
+Tras ejecutar la suite, deja un comentario con el resultado (`uv run pytest`: nº de tests,
+pass/fail, bugs hallados) en el work item de cada tarea cubierta que tenga
+`- Plane: <PREFIJO>-N` (`CLAUDE.md` §3.1): resuelve el proyecto `<proyecto-plane>` y el work
+item con `retrieve_work_item_by_identifier`, y usa `create_work_item_comment`. No cambies el
+estado. Si Plane no responde, no te bloquees: continúa y anótalo en el cierre.
 
 Cierra reportando: tests añadidos, resultado de `uv run pytest`, y bugs encontrados (si los hay).

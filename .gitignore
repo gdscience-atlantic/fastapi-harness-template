@@ -19,3 +19,7 @@ __pycache__/
 .DS_Store
 .idea/
 *.swp
+
+# MCP (contienen API keys en texto plano)
+.mcp.json
+.claude/claude_code_config.json

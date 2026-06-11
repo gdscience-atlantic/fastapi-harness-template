@@ -51,6 +51,36 @@ Reglas del flujo:
 - Antes de implementar una tarea, debe existir su criterio de aceptación.
 - Una feature = una carpeta `specs/NNN-slug/` con número incremental de 3 dígitos.
 
+### 3.1 Gestión de tareas en Plane (seguimiento)
+
+El **artefacto local `tasks.md` sigue siendo la fuente de verdad ejecutable**. Plane es la
+capa de *seguimiento* espejo, para visibilidad y gestión del estado del trabajo.
+
+> **Configuración de la plantilla:** al instanciar este template, sustituye los
+> placeholders `<proyecto-plane>` (nombre del proyecto en Plane) y `<PREFIJO>` (prefijo de
+> los work items, p.ej. `CMCP`, `PROJ`) por los valores reales de tu proyecto, aquí y en
+> los sub-agents de fase 3-4. El MCP de Plane se configura en `.mcp.json` (ver
+> `.mcp.json.example`); ese archivo está gitignored por contener la API key.
+
+- **Proyecto Plane:** `<proyecto-plane>`. Los agentes lo localizan por nombre con
+  `list_projects`; no hardcodean el UUID.
+- **Mapeo:** una feature `specs/NNN-slug/` = un **Módulo** de Plane llamado `NNN-slug`.
+  Cada tarea `Txxx` de `tasks.md` = un **work item** dentro de ese módulo. El título del
+  work item es `Txxx — <título de la tarea>` y su descripción incluye archivos afectados,
+  criterio de aceptación y la ref a la spec/plan.
+- **Vínculo bidireccional:** al crear el work item, su identificador (`<PREFIJO>-N`) se
+  anota en la línea `- Plane: <PREFIJO>-N` de la tarea en `tasks.md`. Así los agentes de
+  fase 4 saben qué work item actualizar sin volver a buscar por título.
+- **Flujo de estados** (los agentes resuelven el ID del estado con `list_states` por nombre):
+  - `task-breakdown` crea los work items en **Todo**.
+  - `fastapi-implementer` mueve a **In Progress** al empezar una tarea.
+  - `test-engineer` y `code-reviewer` comentan sus resultados en el work item.
+  - `code-reviewer` mueve a **Done** si el veredicto es APROBADO; si es CAMBIOS REQUERIDOS,
+    lo deja en **In Progress** y comenta los bloqueantes.
+- **Degradación elegante:** si el MCP de Plane no está disponible, el agente **no se
+  bloquea**: continúa con `tasks.md`, lo deja anotado y reporta que el espejo en Plane
+  quedó pendiente. Plane nunca es un prerrequisito para implementar.
+
 ## 4. Convenciones de código
 
 - Estructura **por dominio**, no por tipo de archivo (ver skill `fastapi-expert` §1).
