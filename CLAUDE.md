@@ -50,6 +50,14 @@ Reglas del flujo:
   **vuelve atrás y corrige el artefacto**, no improvises hacia adelante.
 - Antes de implementar una tarea, debe existir su criterio de aceptación.
 - Una feature = una carpeta `specs/NNN-slug/` con número incremental de 3 dígitos.
+- **Gate de validación técnica (antes de cerrar el plan).** Si el `/plan` introduce o
+  cambia una **librería/framework**, o integra con la **auth/protocolo de un sistema
+  externo** (OAuth/OIDC, proveedores de identidad, APIs de terceros, clientes/agentes
+  externos), lanza el sub-agent **`tech-researcher` ANTES de finalizar el plan**: comprueba
+  la **versión actual** de las librerías a usar (`./scripts/check-lib.sh`), su **API real**
+  (introspección, no de memoria) y los **gotchas reales** de integración (web), y registra
+  los hallazgos en `plan.md`. No se decide stack ni se asumen versiones/APIs sin evidencia.
+  Objetivo: no iterar de más ni cambiar de librería a mitad de la implementación.
 
 ## 4. Convenciones de código
 
@@ -152,6 +160,7 @@ Ver `.claude/agents/`. Resumen:
 | Sub-agent             | Responsabilidad                                                |
 | --------------------- | -------------------------------------------------------------- |
 | `spec-writer`         | Redacta la especificación funcional (qué/por qué).             |
+| `tech-researcher`     | Verifica versión actual + API real + gotchas de stack/interop antes de cerrar el plan. |
 | `tech-planner`        | Diseña el plan técnico (arquitectura, datos, contratos).       |
 | `task-breakdown`      | Descompone el plan en tareas atómicas y ordenadas.             |
 | `fastapi-implementer` | Implementa tareas con FastAPI, uv y ruff.                      |

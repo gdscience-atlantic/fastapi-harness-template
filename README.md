@@ -19,6 +19,12 @@ código es la materialización de los artefactos en `specs/`, no al revés. Las 
 | 3    | `/tasks`      | `task-breakdown`      | `specs/NNN-slug/tasks.md`    |
 | 4    | `/implement`  | `fastapi-implementer` + `test-engineer` + `code-reviewer` | código + tests |
 
+> **Gate de validación técnica (fase 2):** si la feature introduce/cambia una librería o
+> integra con un sistema externo (OAuth, proveedores de identidad, APIs de terceros), el
+> `/plan` lanza primero el sub-agent `tech-researcher`, que verifica la **versión actual**
+> de las librerías (`./scripts/check-lib.sh`), su **API real** (introspección) y los
+> **gotchas** de integración (web) antes de fijar el stack — para no iterar de más.
+
 `/constitution` muestra o ajusta las reglas del proyecto.
 
 ### Ejemplo de uso
@@ -49,6 +55,7 @@ specs/                    # Features generadas: specs/NNN-slug/
 
 ```bash
 ./scripts/check-env.sh                   # verifica prerequisitos (python 3.13, uv, ruff, git)
+./scripts/check-lib.sh fastapi httpx     # versión actual (PyPI) vs instalada de librerías
 uv sync                                  # instala dependencias (uv baja Python 3.13 si falta)
 uv run ruff check . && uv run pytest     # verifica el setup
 uv run uvicorn src.main:app --reload     # (cuando exista src/, vía el flujo SDD)
