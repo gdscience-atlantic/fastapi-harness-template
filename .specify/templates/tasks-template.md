@@ -8,8 +8,8 @@
 ## Convenciones
 - `T001`, `T002`, ... orden de ejecución.
 - `[ ]` pendiente · `[x]` hecha · `[P]` paralelizable con la anterior.
-- `- Plane: <PREFIJO>-N` — identificador del work item espejo en Plane (lo rellena
-  `task-breakdown`; ver `CLAUDE.md` §3.1). `<PREFIJO>-?` mientras no se haya creado.
+- `- Plane: NICOL-N` — identificador del work item espejo en Plane (lo rellena
+  `task-breakdown`; ver `CLAUDE.md` §3.1). `NICOL-?` mientras no se haya creado.
 
 ## Tareas
 
@@ -18,7 +18,7 @@
   - Acción: `uv add ...` (según §7 del plan).
   - Aceptación: `uv sync` ok; deps disponibles.
   - Ref: plan §7
-  - Plane: <PREFIJO>-?
+  - Plane: NICOL-?
 
 - [ ] **T002 — [Schemas del dominio]**
   - Archivos: `src/<dominio>/schemas.py`

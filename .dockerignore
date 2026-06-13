@@ -22,7 +22,7 @@ specs/
 tests/
 README.md
 CLAUDE.md
-scripts/
+scripts/check-env.sh
 
 # Docker
 Dockerfile

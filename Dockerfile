@@ -29,7 +29,14 @@ FROM python:3.13-slim-bookworm
 # Usuario no-root
 RUN groupadd --system app && useradd --system --gid app --no-create-home app
 
+# Dependencia de sistema requerida por LightGBM (OpenMP runtime)
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY --from=builder --chown=app:app /app /app
+
+# Model storage dir: create it owned by app before switching to non-root user
+RUN mkdir -p /data/models && chown -R app:app /data
 
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1

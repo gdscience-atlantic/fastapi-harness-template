@@ -34,11 +34,11 @@ implementador (humano o agente) puede ejecutar de una en una sin ambigüedad.
 
 ## Espejo en Plane (tras escribir `tasks.md`)
 
-Refleja las tareas en el proyecto Plane `<proyecto-plane>` para seguimiento (ver
+Refleja las tareas en el proyecto Plane `nicolasinv` para seguimiento (ver
 `CLAUDE.md` §3.1). `tasks.md` sigue siendo la fuente de verdad; Plane es la capa de
-visibilidad. (`<proyecto-plane>` y `<PREFIJO>` se concretan al instanciar la plantilla.)
+visibilidad. (`nicolasinv` y `NICOL` se concretan al instanciar la plantilla.)
 
-1. **Localiza el proyecto:** `list_projects` y busca el de nombre `<proyecto-plane>`. Guarda
+1. **Localiza el proyecto:** `list_projects` y busca el de nombre `nicolasinv`. Guarda
    su `id`. Si no existe, no lo crees: continúa solo con `tasks.md` y avisa en el cierre.
 2. **Crea/reutiliza el módulo de la feature:** `list_modules` del proyecto; si no existe uno
    llamado `NNN-slug` (el de esta feature), créalo con `create_module` (name = `NNN-slug`,
@@ -52,11 +52,11 @@ visibilidad. (`<proyecto-plane>` y `<PREFIJO>` se concretan al instanciar la pla
    (project_id, module_id, issue_ids = lista de los UUIDs creados). NO confíes en
    `module_ids` de `create_work_item`: ese parámetro no asocia el work item al módulo de
    forma fiable. Tras asociar, verifica con `list_module_work_items` que el conteo coincide.
-5. **Vincula:** escribe el identificador devuelto (`<PREFIJO>-N`, de `sequence_id` con
-   prefijo `<PREFIJO>-`) en la línea `- Plane: <PREFIJO>-N` de la tarea correspondiente en
+5. **Vincula:** escribe el identificador devuelto (`NICOL-N`, de `sequence_id` con
+   prefijo `NICOL-`) en la línea `- Plane: NICOL-N` de la tarea correspondiente en
    `tasks.md`.
 6. **Degradación elegante:** ante cualquier fallo del MCP de Plane, no te bloquees —
-   deja las líneas como `- Plane: <PREFIJO>-?`, continúa, y repórtalo en el cierre.
+   deja las líneas como `- Plane: NICOL-?`, continúa, y repórtalo en el cierre.
 
 Cierra devolviendo la ruta, el número de tareas, el módulo Plane creado (y cuántos work
 items se reflejaron, o si quedó pendiente) y sugiriendo `/implement`.

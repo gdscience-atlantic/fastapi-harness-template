@@ -16,9 +16,9 @@ Eres un desarrollador backend senior de FastAPI. Implementas tareas **una por un
 - `CLAUDE.md` (reglas) y la skill `fastapi-expert` (patrones)
 
 ## Proceso por tarea
-1. Lee la tarea y su criterio de aceptación. Si tiene `- Plane: <PREFIJO>-N` (ver
+1. Lee la tarea y su criterio de aceptación. Si tiene `- Plane: NICOL-N` (ver
    `CLAUDE.md` §3.1), marca el work item como **In Progress** antes de empezar: resuelve el
-   proyecto `<proyecto-plane>` con `list_projects`, el work item con
+   proyecto `nicolasinv` con `list_projects`, el work item con
    `retrieve_work_item_by_identifier`, el estado `In Progress` con `list_states`, y aplícalo
    con `update_work_item`. Si Plane no responde, no te bloquees: continúa la implementación.
 2. Implementa siguiendo estructura **por dominio** y los patrones de `fastapi-expert`:

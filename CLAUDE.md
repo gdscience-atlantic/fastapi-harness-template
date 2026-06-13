@@ -57,19 +57,19 @@ El **artefacto local `tasks.md` sigue siendo la fuente de verdad ejecutable**. P
 capa de *seguimiento* espejo, para visibilidad y gestión del estado del trabajo.
 
 > **Configuración de la plantilla:** al instanciar este template, sustituye los
-> placeholders `<proyecto-plane>` (nombre del proyecto en Plane) y `<PREFIJO>` (prefijo de
+> placeholders `nicolasinv` (nombre del proyecto en Plane) y `NICOL` (prefijo de
 > los work items, p.ej. `CMCP`, `PROJ`) por los valores reales de tu proyecto, aquí y en
 > los sub-agents de fase 3-4. El MCP de Plane se configura en `.mcp.json` (ver
 > `.mcp.json.example`); ese archivo está gitignored por contener la API key.
 
-- **Proyecto Plane:** `<proyecto-plane>`. Los agentes lo localizan por nombre con
+- **Proyecto Plane:** `nicolasinv`. Los agentes lo localizan por nombre con
   `list_projects`; no hardcodean el UUID.
 - **Mapeo:** una feature `specs/NNN-slug/` = un **Módulo** de Plane llamado `NNN-slug`.
   Cada tarea `Txxx` de `tasks.md` = un **work item** dentro de ese módulo. El título del
   work item es `Txxx — <título de la tarea>` y su descripción incluye archivos afectados,
   criterio de aceptación y la ref a la spec/plan.
-- **Vínculo bidireccional:** al crear el work item, su identificador (`<PREFIJO>-N`) se
-  anota en la línea `- Plane: <PREFIJO>-N` de la tarea en `tasks.md`. Así los agentes de
+- **Vínculo bidireccional:** al crear el work item, su identificador (`NICOL-N`) se
+  anota en la línea `- Plane: NICOL-N` de la tarea en `tasks.md`. Así los agentes de
   fase 4 saben qué work item actualizar sin volver a buscar por título.
 - **Flujo de estados** (los agentes resuelven el ID del estado con `list_states` por nombre):
   - `task-breakdown` crea los work items en **Todo**.

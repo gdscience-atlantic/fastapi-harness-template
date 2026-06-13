@@ -9,6 +9,20 @@ dependencies = [
     "uvicorn[standard]>=0.32",
     "pydantic>=2.9",
     "pydantic-settings>=2.5",
+    "sqlalchemy[asyncio]>=2.0.50",
+    "asyncpg>=0.31.0",
+    "alembic>=1.18.4",
+    "python-jose[cryptography]>=3.5.0",
+    "passlib[bcrypt]>=1.7.4",
+    "python-multipart>=0.0.32",
+    "lightgbm>=4.6.0",
+    "shap>=0.52.0",
+    "pandas>=3.0.3",
+    "numpy>=2.4.6",
+    "joblib>=1.5.3",
+    "scikit-learn>=1.9.0",
+    "celery[redis]>=5.6.3",
+    "redis>=6.4.0",
 ]
 
 [dependency-groups]
@@ -18,6 +32,8 @@ dev = [
     "pytest-asyncio>=0.24",
     "httpx>=0.27",
     "mypy>=1.13",
+    "pandas-stubs>=3.0.3.260530",
+    "types-python-jose>=3.5.0.20260408",
 ]
 
 [tool.ruff]

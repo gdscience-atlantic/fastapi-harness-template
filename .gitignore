@@ -23,3 +23,5 @@ __pycache__/
 # MCP (contienen API keys en texto plano)
 .mcp.json
 .claude/claude_code_config.json
+
+*.csv

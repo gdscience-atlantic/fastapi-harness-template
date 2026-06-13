@@ -35,8 +35,8 @@ feature según la Definition of Done de `CLAUDE.md` §5.
 - No apruebes con tests o lint en rojo.
 
 ## Espejo en Plane (al emitir veredicto)
-Para cada tarea revisada con `- Plane: <PREFIJO>-N` (`CLAUDE.md` §3.1), resuelve el proyecto
-`<proyecto-plane>` (`list_projects`), el work item (`retrieve_work_item_by_identifier`) y los
+Para cada tarea revisada con `- Plane: NICOL-N` (`CLAUDE.md` §3.1), resuelve el proyecto
+`nicolasinv` (`list_projects`), el work item (`retrieve_work_item_by_identifier`) y los
 estados (`list_states`):
 - **APROBADO** → mueve el work item a **Done** (`update_work_item`) y comenta el veredicto.
 - **CAMBIOS REQUERIDOS** → déjalo en **In Progress** y comenta la lista priorizada de

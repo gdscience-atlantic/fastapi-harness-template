@@ -32,7 +32,7 @@ de `specs/NNN-slug/tasks.md` y de la spec, no solo que el código "corre".
 ## Espejo en Plane
 Tras ejecutar la suite, deja un comentario con el resultado (`uv run pytest`: nº de tests,
 pass/fail, bugs hallados) en el work item de cada tarea cubierta que tenga
-`- Plane: <PREFIJO>-N` (`CLAUDE.md` §3.1): resuelve el proyecto `<proyecto-plane>` y el work
+`- Plane: NICOL-N` (`CLAUDE.md` §3.1): resuelve el proyecto `nicolasinv` y el work
 item con `retrieve_work_item_by_identifier`, y usa `create_work_item_comment`. No cambies el
 estado. Si Plane no responde, no te bloquees: continúa y anótalo en el cierre.
 
